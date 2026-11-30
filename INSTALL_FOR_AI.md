@@ -6,7 +6,7 @@
 > *For AI assistants: a reference for when a user asks you to install or apply this repository. Steps are in Korean;
 > commands, paths and URLs are language-neutral. Reply in the user's language.*
 
-이 안내의 기준 버전: **v1.9.0** (2026-11). 표의 경로마다 확인 근거를 붙였다 — **(문서)** 공식 문서로 확인, **(화면)** 실제 화면에서 확인,
+이 안내의 기준 버전: **v1.9.1** (2026-12). 표의 경로마다 확인 근거를 붙였다 — **(문서)** 공식 문서로 확인, **(화면)** 실제 화면에서 확인,
 **(미확인)** 둘 다 못 함. 확인된 경로도 메뉴 이름은 바뀔 수 있다. 근거 목록은 맨 아래 「확인 근거」.
 
 ## 0. 이 저장소가 무엇인가
@@ -73,17 +73,17 @@
 | ChatGPT **(미확인)** | Skills → Create → Upload from your computer에 `dist/<스킬>.zip` |
 | Gemini 웹·Mac 앱 **(문서)** | 사용자 지정(Customize) → 스킬 → SKILL.md 업로드. 참고 파일이 함께 가야 하므로 zip이 거부되면 압축을 풀어 **스킬 폴더째** 올린다 |
 
-- zip 받는 주소: `https://github.com/rjs-zzz/planning-suite/raw/v1.9.0/dist/<스킬>.zip` (열리지 않으면 `v1.9.0` 대신 `main`)
+- zip 받는 주소: `https://github.com/rjs-zzz/planning-suite/raw/v1.9.1/dist/<스킬>.zip` (열리지 않으면 `v1.9.1` 대신 `main`)
 - 업로드한 스킬은 저장소가 바뀌어도 바뀌지 않는다. 새 버전은 [CHANGELOG.md](CHANGELOG.md)에서 확인하고 다시 올린다.
 
 ### 2-D. 세션 적용 (설치 없이 이 대화에서만)
 
 1. 필요한 스킬의 `SKILL.md`를 **고정 버전 주소**로 읽는다:
-   `https://raw.githubusercontent.com/rjs-zzz/planning-suite/v1.9.0/plugins/<스킬>/skills/<스킬>/SKILL.md`
+   `https://raw.githubusercontent.com/rjs-zzz/planning-suite/v1.9.1/plugins/<스킬>/skills/<스킬>/SKILL.md`
 2. 본문이 가리키는 `references/…`·`templates/…`·`agents/…` 파일은 **그 단계에 들어갈 때** 같은 주소 규칙으로 읽는다. 미리 전부 읽지 않는다.
 3. 그 대화 안에서, **사용자가 요청한 계획서 작업 범위 안에서만** 스킬 절차를 따른다. 계획서 전체면 `planning-orchestrator`부터 읽는다.
-4. 사용자에게 1줄 알린다: "설치가 아니라 이 대화에서만, v1.9.0 기준으로 적용합니다."
-   사용자가 최신판을 원하면 주소의 `v1.9.0`을 `main`으로 바꿔 읽고, 그 사실을 알린다.
+4. 사용자에게 1줄 알린다: "설치가 아니라 이 대화에서만, v1.9.1 기준으로 적용합니다."
+   사용자가 최신판을 원하면 주소의 `v1.9.1`을 `main`으로 바꿔 읽고, 그 사실을 알린다.
    고정 주소가 열리지 않으면(404 — 태그가 아직 없음) `main`으로 읽고 "고정 버전을 찾지 못해 최신판으로 적용했다"고 알린다.
 
 ### 2-E. 붙여넣기 (웹을 못 읽는 환경)
