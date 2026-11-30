@@ -12,6 +12,7 @@
   5. 버전 일치 — plugin.json · marketplace.json · CHANGELOG 최신 항목, 플러그인 의존성이 같은 마켓플레이스에 있는지
   6. dist/*.zip, 플러그인 평가 사례(plugins/*/evals)가 최신인지
   7. 민감정보 패턴(주민등록번호·이메일·전화번호)이 섞이지 않았는지
+  12. INSTALL_FOR_AI.md가 모든 스킬을 담고 README가 그것을 안내하는지
   8. 다른 AI 호환 — name 형식(Agent Skills 표준), 스킬 본문에 특정 AI 환경 이름이 없는지
   9. 플러그인 전용 구성요소(agents/·commands/) — frontmatter, ${CLAUDE_PLUGIN_ROOT} 경로 실재
  10. 줄바꿈 — 텍스트 파일에 CRLF가 없는지 (Windows 체크아웃 대비, .gitattributes와 짝)
@@ -152,6 +153,26 @@ for f in sorted(glob.glob(os.path.join(ROOT, "plugins", "*", "agents", "*.md")) 
     for ref in set(re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+[\w])", t)):
         if not os.path.exists(os.path.join(plug, ref)):
             errs.append(f"{rel(f)}: 가리키는 파일 없음 → ${{CLAUDE_PLUGIN_ROOT}}/{ref}")
+
+# 12. AI용 적용 안내 — 저장소 주소만 받은 AI가 모든 스킬을 찾을 수 있어야 한다
+_ai = os.path.join(ROOT, "INSTALL_FOR_AI.md")
+if not os.path.exists(_ai):
+    errs.append("INSTALL_FOR_AI.md가 없습니다 (저장소 주소만 받은 AI의 적용 안내)")
+else:
+    _t = rd(_ai)
+    for p in skills:
+        _n = os.path.basename(os.path.dirname(p))
+        if f"`{_n}`" not in _t:
+            errs.append(f"INSTALL_FOR_AI.md: 스킬 '{_n}'이 목록에 없습니다")
+        if not os.path.exists(os.path.join(ROOT, "dist", f"{_n}.zip")):
+            errs.append(f"dist/{_n}.zip 없음 — INSTALL_FOR_AI.md 업로드 안내가 가리킨다")
+    if f"/v{ver}/" not in _t:
+        errs.append(f"INSTALL_FOR_AI.md: 고정 버전 주소가 v{ver}가 아닙니다 — '/v{ver}/'로 바꿀 것")
+    for _old in set(re.findall(r"/v(\d+\.\d+\.\d+)/", _t)) - {ver}:
+        errs.append(f"INSTALL_FOR_AI.md: 이전 버전 주소 v{_old}가 남아 있습니다")
+    for _f in ("README.md", "README.en.md"):
+        if os.path.exists(os.path.join(ROOT, _f)) and "INSTALL_FOR_AI.md" not in rd(os.path.join(ROOT, _f)):
+            errs.append(f"{_f}: INSTALL_FOR_AI.md 안내가 없습니다")
 
 # 7·10. 민감정보 패턴, 줄바꿈
 PAT = {

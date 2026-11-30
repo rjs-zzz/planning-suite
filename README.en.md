@@ -2,6 +2,10 @@
 
 [한국어 README](README.md)
 
+> **Any AI can apply this from the URL alone.** Tell your assistant (Claude, ChatGPT, Gemini, Codex, …):
+> "Apply this repository to my environment: https://github.com/rjs-zzz/planning-suite".
+> It reads [INSTALL_FOR_AI.md](INSTALL_FOR_AI.md) and picks the method that fits (marketplace, install command, upload, or this-conversation-only).
+
 A set of 7 Claude Skills that break the **entire strategic planning
 process** — mid/long-term development plans, management plans,
 business plans — into 6 sequential phases, each validated against
@@ -109,12 +113,15 @@ ChatGPT and Gemini read the same SKILL.md format (the Agent Skills standard). Us
 | AI | How |
 |---|---|
 | ChatGPT | Skills → Create → Upload from your computer, then upload the zips you need |
-| Gemini (web gemini.google.com · Mac app) | Settings → Skills → Upload. If the zip is refused, unzip it and upload the skill folder |
+| Gemini (web gemini.google.com · Mac app) | Customize → Skills → Upload. If the zip is refused, unzip it and upload the whole skill folder |
 | Gemini CLI | `gemini skills install https://github.com/rjs-zzz/planning-suite.git --path plugins/<name>/skills/<name>` (e.g. `<name>` = `goal-setting-loop-p2`) |
 
 - To invoke: `@skill-name` in ChatGPT, `/skill-name` in Gemini. Both may also pick the skill on their own when the request matches.
-- In the ChatGPT desktop app you can also add `rjs-zzz/planning-suite` under Plugins → Add → Add a marketplace
-  (OpenAI documents compatibility with Claude-format marketplaces). Availability on web and mobile varies by plan.
+- **ChatGPT business workspaces** (Business · Enterprise): an admin picks the workspace in the Admin Console, then Plugins → Add → Import marketplace;
+  it then **syncs once a day** ('Sync now' applies changes immediately). The Claude-format marketplace file is read as is.
+- ChatGPT personal: desktop app → Plugins → Add → Add a marketplace → `rjs-zzz/planning-suite`.
+- **Gemini does not sync from GitHub** — uploaded skills stay as uploaded; re-upload after changes. Gemini CLI has no documented update command; reinstall.
+- Full per-AI steps: [INSTALL_FOR_AI.md](INSTALL_FOR_AI.md).
 - When moving a document to another company's AI, generalize organization and personal names and leave out confidential originals.
 - Menu names and support change with each vendor's updates (as of 2026-11).
 - Hand-offs between phases work in any AI: paste the `[DATA-PN-OUTPUT]` block into the next phase's conversation.

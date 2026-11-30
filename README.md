@@ -2,9 +2,14 @@
 
 [English README](README.en.md)
 
+> **어떤 AI든 주소만 주면 됩니다.** 쓰는 AI(Claude·ChatGPT·Gemini·Codex 등)에게
+> "이 저장소를 내 환경에 적용해줘: https://github.com/rjs-zzz/planning-suite" 라고 하세요.
+> AI는 [INSTALL_FOR_AI.md](INSTALL_FOR_AI.md)를 읽고 자기 환경에 맞는 방법(마켓플레이스·설치 명령·업로드·이 대화에서만 적용)을 고릅니다.
+
 중장기 발전계획·경영계획·사업계획 등 **계획서 수립 업무 전체**를
-6단계로 쪼개 순차 실행하고, 단계 간 정합을 자동 검증하는 Claude Skill
-7종 세트입니다.
+6단계로 쪼개 순차 실행하고, 단계 간 정합을 자동 검증하는 Agent Skill
+8종 세트입니다 (기획 7종 + 시각화 1종). 실행 전에 의도를 묻는 사전 인터뷰(한 번에 최대 5개)와
+최종 계획서 조립·독립 검증 연결까지 포함합니다.
 
 공공기관·관공서의 **중장기 발전계획, 경영계획, 부서 업무계획** 작성에
 특히 유용합니다 — 환경분석부터 목표 체계, 전략과제, 타당성 검토,
@@ -180,12 +185,16 @@ ChatGPT와 Gemini도 같은 SKILL.md 형식(Agent Skills 표준)을 읽습니다
 | AI | 방법 |
 |---|---|
 | ChatGPT | Skills → Create → Upload from your computer에서 필요한 zip을 올립니다 |
-| Gemini (웹 gemini.google.com · Mac 앱) | 설정 → 스킬 → 업로드. zip이 거부되면 압축을 풀어 스킬 폴더를 올립니다 |
+| Gemini (웹 gemini.google.com · Mac 앱) | 사용자 지정(Customize) → 스킬 → 업로드. zip이 거부되면 압축을 풀어 스킬 폴더째 올립니다 |
 | Gemini CLI | `gemini skills install https://github.com/rjs-zzz/planning-suite.git --path plugins/<이름>/skills/<이름>` (예: `<이름>` = `goal-setting-loop-p2`) |
 
 - 부를 때: ChatGPT는 `@스킬명`, Gemini는 `/스킬명`. 요청이 스킬 설명과 맞으면 알아서 고르기도 합니다.
-- ChatGPT 데스크톱 앱은 Plugins → Add → Add a marketplace에 `rjs-zzz/planning-suite`를 넣는 방법도 있습니다
-  (OpenAI 문서상 Claude 형식 마켓플레이스와 호환). 웹·모바일에서 보이는지는 플랜·시점에 따라 다릅니다.
+- **ChatGPT 업무용 워크스페이스**(Business·Enterprise)는 관리자가 관리 콘솔(Admin Console)에서 워크스페이스를 고른 뒤 Plugins → Add → Import marketplace에
+  이 저장소를 넣으면 **하루 1회 자동 동기화**됩니다('Sync now'로 즉시 반영). Claude 형식 마켓플레이스 파일을 그대로 읽습니다.
+- ChatGPT 개인은 데스크톱 앱의 Plugins → Add → Add a marketplace에 `rjs-zzz/planning-suite`를 넣습니다.
+- **Gemini는 저장소와 연동되지 않습니다** — 업로드한 스킬은 저장소가 바뀌어도 그대로이므로 다시 올려야 합니다.
+  Gemini CLI도 갱신 명령이 문서에 없어 다시 설치합니다.
+- AI별 전체 절차는 [INSTALL_FOR_AI.md](INSTALL_FOR_AI.md)에 있습니다.
 - 다른 회사 AI로 문서를 옮길 때는 기관명·인명을 일반화하고 대외비 원문은 넣지 않습니다.
 - 메뉴 이름과 지원 범위는 각 회사의 개편에 따라 바뀝니다 (2026-11 기준).
 - 단계 사이 인계는 `[DATA-PN-OUTPUT]` 블록을 다음 단계 대화에 붙여 넣으면 되므로 AI 종류와 무관하게 동작합니다.

@@ -28,6 +28,8 @@ validate가 실패하면 커밋하지 않는다. Windows(Git Bash)에서 `python
 - **스킬 본문**(`plugins/*/skills/**`)에는 특정 AI 환경 이름(Claude Code·ChatGPT 등)을 쓰지 않는다 — "하위 작업을 띄우는 도구가 있는 환경"처럼 능력으로 쓴다.
 - Claude Code 전용 기능은 스킬 밖 `plugins/<플러그인>/agents/`·`commands/`에 둔다 (웹 업로드 zip에 들어가지 않는다). `${CLAUDE_PLUGIN_ROOT}` 경로는 validate가 실재를 확인한다.
 - 버전은 `.claude-plugin/marketplace.json`(metadata·각 항목)·모든 `plugin.json`·`CHANGELOG.md` 최신 항목을 같은 값으로 올린다. 절차 변경은 minor, 문구·지식 원장만이면 patch.
+- `INSTALL_FOR_AI.md`의 고정 버전 주소(`/v<버전>/`)도 같은 값으로 바꾸고, 푸시할 때 `v<버전>` 태그를 함께 올린다 (세션 적용·zip 주소가 그 태그를 가리킨다). validate가 주소의 버전을 점검한다.
+  태그를 푸시한 뒤 고정 주소 1건(`https://raw.githubusercontent.com/rjs-zzz/planning-suite/v<버전>/INSTALL_FOR_AI.md`)이 200으로 열리는지 확인한다 — 태그가 없으면 AI 적용 경로가 모두 깨진다.
 - 저장소에 기관 내부 정보·개인정보·실명·내부 금액을 넣지 않는다 (공개 저장소).
 
 ## 개선·시험

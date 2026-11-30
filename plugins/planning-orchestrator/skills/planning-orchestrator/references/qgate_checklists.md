@@ -68,6 +68,9 @@
   (critical_path 포함) / milestones / prerequisites_tracks /
   raci_summary / kpi_map / risk_watch / governance / assumptions /
   handoff_to_p6
+  (권장 필드: funding_plan — 없으면 Flag 이월, Hold 사유 아님)
+- **funding_plan 대조** (있을 때): 금액은 P4 resource_totals·재무 자료에 실재하고 연차 합계가 P4 총량과 맞는다.
+  P4가 정성(등급) 모드였으면 금액·합계 없이 등급만 있어야 한다 — 금액이 있으면 회귀 신호(수치 창작)
 - **이월**: P4 conditional_pool 이행 조건 → prerequisites_tracks 전건
   반영 / legal_flags 미해결 건 → 병행 트랙 존재
 - **상호 참조**: kpi_map의 KR 참조가 P2 okr_summary와 일치 /
@@ -86,6 +89,19 @@
   contingency 트리거의 원천(P1 위협·P4 리스크·P5 워치) 표기
 - **회귀 신호**: 정량 발동 조건 없는 트리거 / routing_table 공백 유형
 - Pass 시: cycle+1, handoff_to_next_cycle → 차기 P1 브리핑 패키지 발급
+
+## 조립 게이트 (Phase E — 계획서 조립본)
+
+- **출처 대조**: 장마다 출처 표기가 있고, 본문의 수치·목표치·과제명·일정이 해당 [DATA] 블록이나 Phase 산출물에 실재한다
+  (명칭은 붙임 2 용어 대조표를 거쳐, 파생값은 표기된 산식과 원값으로 확인) —
+  실재하지 않는 값이 1건이라도 있으면 Hold (조립본에서 지우거나 [확인 필요]로 바꾼다)
+- **원천 없는 서술**: 요약·Ⅰ장의 배경·목적·상위 계획과의 관계·기대 효과가 정해진 원천(인터뷰 답·P1 시사점·A 방침·P2 KR)을 인용하거나 [확인 필요]다
+- **누락 대조**: 승인된 Phase의 전략목표·과제(P4 통과+조건부)·핵심 마일스톤·KPI가 모두 들어갔다
+- **이월 대조**: 붙임 1의 [가정] 누계 건수 = `carried_flags.assumptions` 누계 ([확인 필요]는 별도 목록, 건수 대조 제외), 미해결 법무 건이 남은 쟁점에 있다
+- **한계**: 같은 모델이 조립하고 점검한다 — 정합 점검이지 독립 검증이 아니다 (독립 검증은 Phase F)
+- **생략 표기**: 생략·미실시 Phase가 해당 장에 `[생략 — 사유]`로 남아 있다
+- **의도 반영**: 착수 인터뷰의 고정·제외 항목(I3)과 형식(I5)이 지켜졌다
+- 판정: 전부 충족 Pass / 표기·형식 결함 Hold(조립본에서 보완) / 내용 결함 Rollback 후보(해당 Phase로 회귀 범위 지정)
 
 ## 판정 기준 공통 규칙
 
