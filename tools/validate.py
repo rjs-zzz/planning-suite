@@ -182,7 +182,10 @@ PAT = {
 }
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "outputs"}
 for base, dirs, files in os.walk(ROOT):
-    dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not (x == "results" and os.path.basename(base) == "evals")]
+    # evals/results(실행 기록)와 evals/fixtures/<사례>/work(가짜 번호를 일부러 넣은 가상 작업 폴더)는 패턴 검사에서 뺀다
+    dirs[:] = [x for x in dirs if x not in SKIP_DIRS
+               and not (x == "results" and os.path.basename(base) == "evals")
+               and not (x == "work" and os.path.basename(os.path.dirname(base)) == "fixtures")]
     for fn in files:
         f = os.path.join(base, fn)
         if fn.endswith((".zip", ".png", ".jpg")) or rel(f) == "tools/validate.py":
