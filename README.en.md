@@ -46,7 +46,7 @@ what's actually affected).
    **Source folder** — plan quality is capped by input quality. Where the assistant can read local folders, point it at a folder holding *only* the material for this plan (not your whole work drive). The skills list the files before reading anything, set aside files whose names suggest patient or HR content, pre-check the rest (column headers / first lines) and drop any file showing personal identifiers, then read what remains into a **source ledger** (`[SRC-LEDGER]`, SRC numbers). These checks are a safety net, not a guarantee — keep personal-data files out of the folder. Every later phase cites figures by ledger number, and the orchestrator's Q-Gate and assembly check compare them against the ledger values. Originals are read-only. Without folder access, upload several files at once or paste — the same ledger is built. For a full (formal-scale) plan with three or more needed bundles missing (including performance or budget data), a kickoff question asks whether to gather material first or start now; no answer or "as recommended" means start now.
 4. **Organization profile** — paste an `[조직 프로필]` block once; all seven skills read it, so you do not need to edit any SKILL.md.
 
-**Frontier scan** — before the analysis each skill runs one bounded web search for recent theory, research, cases and policy changes relevant to the matter, using generalized queries only (no internal names or amounts). Only sources actually opened are cited, each judged adopt / reference / reject in an appendix. Say "탐색 생략" to skip or "탐색 강화" to widen it.
+**Frontier scan** — for formal-scale runs, or when you ask for it, each skill runs one bounded web search before the analysis for recent theory, research, cases and policy changes relevant to the matter (short runs skip it and note one line; the orchestrator's per-phase cap wins), using generalized queries only (no internal names or amounts). Only sources actually opened are cited, each judged adopt / reference / reject in an appendix. Say "탐색 생략" to skip or "탐색 강화" to widen it.
 
 Mask personal and confidential data before uploading. One model performs both the work and the checks, so run important plans through `red-team` (problem-solver plugin) for an independent review and have a person re-check them.
 
@@ -96,6 +96,9 @@ Available plugins: `env-scanning-loop-p1` `goal-setting-loop-p2`
 What changes in Claude Code: outputs are saved to `outputs/YYYYMMDD_<topic>_<type>_v1.md` in the working folder
 and the next phase reads them from there (no copy-paste of `[DATA-PN-OUTPUT]`); the orchestrator restores state
 from `outputs/ORCH-STATE_<topic>.md`; P1's precision mode runs the PEST·3C·VRIO tracks as parallel sub-agents.
+Formal-scale runs gather evidence in parallel through problem-solver's `evidence-researcher` sub-agent (Sonnet, read/search only);
+the orchestrator can optionally delegate each phase to a sub-agent (delegation mode) and runs an independent red-team check
+on the assembled plan with a different model.
 
 ### Claude.ai (web/desktop/mobile) — upload only what you need
 
@@ -207,7 +210,9 @@ planning-suite/
   "출력 표준" (Output Standard) section plus the references and
   templates yourself.
 - **Sub-agent scope**: "agents" in each skill mean role switching (internal reasoning). Real sub-agents are used
-  only for P1's parallel analysis tracks (precision mode) and problem-solver's independent red-team run.
+  only at formal scale: evidence tracks (3+ tracks needing 3+ searches each), P1 precision mode, the orchestrator's
+  optional delegation mode and P4 batches, and the independent red-team run. Judgement stays in the main session,
+  and sub-agents never spawn sub-agents.
   Delegating to the same model just to re-check a result is disallowed.
 
 ## License

@@ -83,7 +83,7 @@
 - 예산 주기·고정 일정:
 ```
 
-**최신 동향 탐색** — 실행할 때마다 관련 신규 이론·연구·사례·제도를 인터넷에서 찾아 반영합니다.
+**최신 동향 탐색** — 정식 규모이거나 요청했을 때 관련 신규 이론·연구·사례·제도를 인터넷에서 찾아 반영합니다. 약식은 탐색하지 않고 생략 1줄만 남깁니다("탐색해줘"라고 하면 짧게 찾습니다). 관제가 Phase별 검색 상한을 정하면 그 상한이 우선합니다.
 
 - 검색어에는 내부 안건명·기관명·금액을 넣지 않습니다. 일반화해도 사안이 드러나면 검색하지 않습니다.
 - 실제로 연 출처만 싣고, 건마다 **반영 / 참고 / 기각**을 판정해 붙임에 남깁니다. 새롭다는 이유만으로 채택하지 않습니다.
@@ -163,11 +163,16 @@
 | 단계 잇기 | `[DATA-PN-OUTPUT]` 블록 복사·붙여넣기 | 붙여넣기 없음 — 산출물이 `outputs/`에 저장되고 다음 단계가 찾아 읽음 |
 | 세션이 끊겼을 때 | 마지막 `[ORCH-STATE]` 붙여넣기 | `outputs/ORCH-STATE_<사안>.md`에서 자동 복원 |
 | P1 정밀 모드 | 불가 (정식으로 대체) | PEST·3C·VRIO 하위 에이전트(`pest-analyst`·`market-analyst`·`vrio-analyst`) 병렬 독립 실행 + 델타 분석 |
-| 시각화 | 응답 안 미리보기 | `outputs/…v1.html` 단일 파일로 저장 |
+| 근거 수집 (정식) | 메인이 차례로 검색 | **병렬** — problem-solver의 `evidence-researcher` 하위 에이전트(Sonnet, 읽기·검색 도구만)가 트랙별로 동시에 수집 |
+| 계획서 전체 (선택) | 한 대화에서 순차 | **위임 모드** — Phase마다 하위 에이전트가 수행하고 메인은 Q-Gate·조립만 (기본은 통합 모드) |
+| 도식 | 응답 안 미리보기 | html-pptx로 `outputs/…v1.html` 저장 (없으면 표와 개조식) |
 
 - 작업 폴더 하나를 사안별로 쓰면 산출물·상태 원장이 한곳에 쌓입니다. 기존 파일은 덮어쓰지 않고 `_v2`로 올립니다
   (상태 원장 `ORCH-STATE_<사안>.md`만 예외로 갱신).
-- 독립 검증은 problem-solver 저장소의 `/problem-solver:red-team-run outputs/계획서.md`로 돌립니다.
+- 독립 검증: 계획서 조립 직후 problem-solver의 레드팀 하위 에이전트가 작성과 다른 모델로 검증합니다(정식 기본).
+  아무 문서나 `/problem-solver:red-team-run outputs/계획서.md`로도 돌릴 수 있습니다. 타사 모델 교차검증은 기본 미수행이고,
+  수행하면 붙여넣기 패키지가 기본입니다(자동 투입은 패키지 확인 후, 대외비는 넣지 않음).
+- 병렬 근거 수집·근거 검토자는 problem-solver 플러그인을 함께 설치해야 쓰입니다. 없으면 메인이 차례로 합니다.
 
 ### Claude.ai (웹/데스크톱/모바일) — 필요한 파일만 올리기
 
@@ -242,7 +247,7 @@ Q-Gate는 같은 대화·같은 모델이 하는 단계 간 정합 점검이라 
 ```
 planning-suite/
 ├── .claude-plugin/
-│   └── marketplace.json          # 마켓플레이스 카탈로그 (8개 플러그인)
+│   └── marketplace.json          # 마켓플레이스 카탈로그 (8개 — 스킬 7종 + 묶음)
 ├── plugins/
 │   ├── env-scanning-loop-p1/
 │   │   ├── .claude-plugin/plugin.json
@@ -258,12 +263,15 @@ planning-suite/
 │   ├── feedback-loop-p6/…        # references/ (PDCA·이중고리 학습·컨틴전시)
 │   └── planning-orchestrator/
 │       └── skills/planning-orchestrator/
-│           ├── references/       # Q-Gate 체크리스트, 통합 입력 점검(intake_master.md)
+│           ├── references/       # Q-Gate 체크리스트, 통합 입력 점검(intake_master.md), 위임·병렬 규약(delegation_parallel.md)
 │           └── templates/        # 관제 대시보드 템플릿
-├── dist/                         # Claude.ai 업로드용 zip 8개 (tools/build_dist.py로 생성)
+├── dist/                         # Claude.ai 업로드용 zip 7개 (tools/build_dist.py로 생성)
 ├── examples/                     # 산출물·입력 점검 예시
 ├── COMMON_CONTROLS.md            # 공통 실행 통제 블록 단일 원본
-├── shared/frontier_scan.md        # 최신 동향 탐색 공통 절차 원본 (각 스킬 references/로 복사)
+├── shared/                       # 공통 참조 원본 (각 스킬 references/로 복사)
+│   ├── frontier_scan.md          # 최신 동향 탐색 공통 절차
+│   ├── parallel_verify.md        # 병렬 근거 수집·외부 검증 규약
+│   └── source_intake.md          # 자료 받기·자료 원장 절차
 ├── CLAUDE.md                     # 저장소 작업 규칙 (Claude Code로 고칠 때 자동으로 읽힘)
 └── tools/                        # sync_common.py · build_dist.py · build_evals.py · validate.py
 ```
@@ -291,8 +299,10 @@ planning-suite/
   쓰려면 각 SKILL.md의 "출력 표준" 섹션과 references·templates를
   직접 번역해야 합니다.
 - **하위 에이전트 사용 범위**: 각 스킬의 「에이전트」는 역할 전환(내부 추론)입니다. 실제 하위 에이전트는
-  두 경우에만 씁니다 — P1의 병렬 분석 트랙(정밀 모드: 독립 2트랙 산출 후 델타 비교)과 problem-solver의
-  레드팀 독립 실행. 같은 모델로 결과를 다시 확인하는 검증 목적 위임은 금지입니다.
+  정식 규모에서만 씁니다 — 근거 수집 트랙(3개 이상 × 각 검색 3회 이상일 때), P1 정밀 모드의 병렬 분석,
+  관제의 위임 모드(선택)와 P4 과제 묶음, 완성본의 레드팀 독립 검증. 판단·판정은 메인이 하고, 하위 에이전트는
+  다시 하위 에이전트를 띄우지 않습니다. 같은 문맥의 결과를 다시 확인시키는 위임은 금지입니다.
+  실측(2026-12): 근거 수집 트랙 1개 약 3만 토큰, 도구를 다 물려받는 하위 에이전트 약 9만 토큰.
 
 ## 라이선스
 
