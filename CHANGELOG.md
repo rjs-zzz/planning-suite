@@ -2,6 +2,23 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [2.0.0] — 2026-12-19
+
+기본 동작이 바뀌어 major로 올린다 (최신 동향 탐색 기본 해제, 하위 작업 구조 추가). problem-solver 2.0.0과 함께 쓴다.
+
+### 변경
+- **공통 「실행 통제」 정리** (`COMMON_CONTROLS.md`): 위임 규칙을 "같은 문맥 재검토 위임 금지, 완성본 독립 검증(red-team) 허용, 하위 작업은 다시 하위 작업을 띄우지 않음"으로 바꿈. 대외비 산출물은 다음 세션에서 사용자 확인 뒤에만 읽음. 「표현」은 "도식이 필요하면 html-pptx, 없으면 표와 개조식".
+- **최신 동향 탐색은 정식 규모·사용자 요청 시에만** (`shared/frontier_scan.md`, 각 스킬 「최신 동향 탐색」, orchestrator 관제 절). 약식·표준은 생략 1줄. 검색 상한 우선순위 고정(관제 > 본문 > 기본값).
+- **지식 원장 삭제** (`shared/knowledge_ledger.md`): 월간 점검의 지식 기록은 `improvement_inbox.md` 「지식」 절로 옮김.
+- 각 스킬 「표현」 줄과 orchestrator 조립 템플릿의 visual-presenter 연결을 html-pptx로 바꿈 (visual-presenter 플러그인 자체는 남아 있음).
+- 낡은 참조 정리: P1 Max Loop 2회로 통일(`agents/orchestrator.md` 예시, `templates/gate_check.md`), orchestrator '약식 자동 완주' 문구를 관제 흐름(Phase 실행 → Q-Gate → 조립)에 맞춤, P3의 `[DATA-P1-OUTPUT]` 참조를 P1 보고서로 바꿈.
+
+### 추가
+- **병렬 근거 수집·외부 검증** (P1~P6 「병렬 근거 수집·외부 검증」, `shared/parallel_verify.md`): 정식 규모에서 근거 트랙 3개 이상 × 각 검색 3회 이상일 때만 `problem-solver:evidence-researcher`로 동시에 수집. 초안·판정은 메인이 함. 하위 작업 안에서 실행 중이면 나누지 않음. P1 정식은 트랙 간 입력 의존 때문에 순차 유지(3트랙 병렬은 정밀 모드만).
+- **orchestrator 위임 모드(선택)·병렬 분기** (`references/delegation_parallel.md`): Phase 위임 실행은 선택 사항(기본은 통합 모드). 병렬은 P1 정밀 3트랙, P4 과제 9개 이상 묶음, [확인 필요] 6건 이상 근거 수집 — 모두 메인이 직접 띄움. 지시서 형식(`[ORCH-DISPATCH]`·`[PS-DISPATCH]`·`[RT-DISPATCH]`)을 파일 안에 둠.
+- **외부 검증 2층**: ① 레드팀(작성과 다른 모델, `problem-solver:red-team-reviewer`) — 전체 계획서는 Phase F 기본, 단독 Phase는 요청 시. ② 타사 모델 교차검증 — 기본 미수행, 수행 시 수동이 기본, 자동은 넣기 직전 패키지 본문 확인 승인 1회. 대외비는 이름을 지워도 넣지 않음.
+- 대시보드·[ORCH-STATE]에 실행 모드·병렬 편성·검증 주체 칸.
+
 ## [1.10.0] — 2026-12-01
 
 ### 추가 (전 스킬 — 자료를 먼저 받고, 출처를 번호로 잇는다)
