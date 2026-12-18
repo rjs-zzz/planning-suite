@@ -216,13 +216,23 @@ for w in warns:
     print("  [참고]", w)
 
 # 폐기한 역할극 절차의 옛 표현이 배포 대상에 남았는지 (2026-12 역할극 루프 정리)
-STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드"]
+STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회"]
 for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "README*.md", "shared/*.md", "COMMON_CONTROLS.md"]:
     for p in glob.glob(os.path.join(ROOT, g), recursive=True):
         t = open(p, encoding="utf-8").read()
         for w in STALE:
             if w in t:
                 errs.append(f"{rel(p)}: 폐기한 표현 '{w}'")
+
+# 템플릿이 모듈 규칙을 담는지 (2026-12 시험: 게이트 "Pass(조건부)" 판정)
+GATE = os.path.join(ROOT, "plugins/env-scanning-loop-p1/skills/env-scanning-loop-p1/templates/gate_check.md")
+gt = open(GATE, encoding="utf-8").read()
+for w in ["Pass 또는 Fail 둘 중 하나만", "G3 Fail 기준"]:
+    if w not in gt:
+        errs.append(f"gate_check.md: 필수 문구 '{w}' 없음")
+P1 = open(os.path.join(ROOT, "plugins/env-scanning-loop-p1/skills/env-scanning-loop-p1/SKILL.md"), encoding="utf-8").read()
+if "분석 검색 상한" not in P1:
+    errs.append("env-scanning-loop-p1 SKILL.md: 「분석 검색 상한」 없음")
 
 for e in errs:
     print("  [실패]", e)
