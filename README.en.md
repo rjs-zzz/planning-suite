@@ -160,7 +160,7 @@ one-way issue) and inherits the returned `[DATA-PS-OUTPUT]` block.
 consistency check run by the same model in the same conversation, not an
 independent review. Paste the finished plan into a **new conversation
 outside the project**, pick a **different model**, and say "red-team으로";
-the five-dissenter panel attacks the document as written and returns an
+the five-axis critical review attacks the document as written and returns an
 `[RT-RETURN]` block (it does not rewrite the document).
 
 ## Structure
@@ -209,7 +209,7 @@ planning-suite/
   To use these in English, you'd need to translate each SKILL.md's
   "출력 표준" (Output Standard) section plus the references and
   templates yourself.
-- **Sub-agent scope**: "agents" in each skill mean role switching (internal reasoning). Real sub-agents are used
+- **Sub-agent scope**: "perspectives"/"agents" in each skill mean role switching (internal reasoning) — one draft is checked once per perspective, with no debate rounds (`shared/lens_review.md`). P1 precision mode runs the three tracks once in parallel and the main session cross-links them (no dual run). Real sub-agents are used
   only at formal scale: evidence tracks (3+ tracks needing 3+ searches each), P1 precision mode, the orchestrator's
   optional delegation mode and P4 batches, and the independent red-team run. Judgement stays in the main session,
   and sub-agents never spawn sub-agents.

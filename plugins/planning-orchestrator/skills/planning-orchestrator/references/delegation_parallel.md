@@ -40,7 +40,7 @@ return: [DATA-PN-OUTPUT] 블록 + 저장 경로 + 결과를 바꿀 [필수] 결�
 ## 2. P1
 
 - P1은 위임 모드에서도 **메인이 수행**한다. P1의 정식 분석은 PEST 시사점→3C, KSF→VRIO로 입력이 이어지는 순차 구조라 나눌 이득이 적다.
-- 사용자가 P1 정밀을 지정하면 메인이 `env-scanning-loop-p1:pest-analyst`·`env-scanning-loop-p1:market-analyst`·`env-scanning-loop-p1:vrio-analyst`를 직접 띄운다(P1 부록의 정밀 1차 절차).
+- 사용자가 P1 정밀을 지정하면 메인이 `env-scanning-loop-p1:pest-analyst`·`env-scanning-loop-p1:market-analyst`·`env-scanning-loop-p1:vrio-analyst`를 직접 띄운다(P1 부록의 정밀 절차 — 병렬 독립 실행 1회 + 연결 대조).
 
 ## 3. 병렬 ② — P4 과제 묶음
 

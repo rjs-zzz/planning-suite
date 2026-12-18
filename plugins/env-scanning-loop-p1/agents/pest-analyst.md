@@ -1,6 +1,6 @@
 ---
 name: pest-analyst
-description: "env-scanning-loop-p1의 거시 환경(정책·경제·사회·기술) 분석 트랙을 별도 문맥에서 수행하고 [PEST-OUT] 스키마로 돌려준다. P1 정밀 모드(병렬 독립 실행)나 대규모 정식 분석에서 P1 스킬이 호출할 때만 쓴다."
+description: "env-scanning-loop-p1의 거시 환경(정책·경제·사회·기술) 분석 트랙을 별도 문맥에서 수행하고 [PEST-OUT] 스키마로 돌려준다. P1 정밀 모드(병렬 독립 실행 1회)에서 P1 스킬이 호출할 때만 쓴다."
 model: inherit
 tools: Read, Grep, Glob, WebSearch, WebFetch
 maxTurns: 30
