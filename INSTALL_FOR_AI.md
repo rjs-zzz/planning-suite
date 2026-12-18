@@ -6,12 +6,12 @@
 > *For AI assistants: a reference for when a user asks you to install or apply this repository. Steps are in Korean;
 > commands, paths and URLs are language-neutral. Reply in the user's language.*
 
-이 안내의 기준 버전: **v2.0.0** (2026-12-19). 표의 경로마다 확인 근거를 붙였다 — **(문서)** 공식 문서로 확인, **(화면)** 실제 화면에서 확인,
+이 안내의 기준 버전: **v2.1.0** (2026-12-19). 표의 경로마다 확인 근거를 붙였다 — **(문서)** 공식 문서로 확인, **(화면)** 실제 화면에서 확인,
 **(미확인)** 둘 다 못 함. 확인된 경로도 메뉴 이름은 바뀔 수 있다. 근거 목록은 맨 아래 「확인 근거」.
 
 ## 0. 이 저장소가 무엇인가
 
-- 계획서(중장기 발전계획·경영계획·사업계획·업무계획)를 6단계로 나눠 만드는 **Agent Skills 8종**이다. 각 스킬은 `SKILL.md` 한 개와 참고 파일(`references/`·`templates/`·`agents/`) 폴더로 이뤄진다.
+- 계획서(중장기 발전계획·경영계획·사업계획·업무계획)를 6단계로 나눠 만드는 **Agent Skills 7종**이다. 각 스킬은 `SKILL.md` 한 개와 참고 파일(`references/`·`templates/`·`agents/`) 폴더로 이뤄진다.
 - 설치에 **스크립트 실행이 필요 없다.** `tools/`의 파이썬 파일은 저장소 관리자용이다 — 적용 과정에서 실행하지 않는다.
 - 스킬 본문은 한국어다. 사용자가 다른 언어를 쓰면 절차는 그대로 따르고 산출물만 사용자 언어로 낸다.
 
@@ -24,9 +24,8 @@
 | `feasibility-review-loop-p4` | P4 타당성 검토 (예산·법률·자원·리스크) |
 | `roadmap-design-loop-p5` | P5 로드맵·역할 분담·KPI 전개·연차별 소요 |
 | `feedback-loop-p6` | P6 모니터링·환류 |
-| `visual-presenter` | 결과를 표·도식·한 장 요약·모션으로 시각화 |
 
-- 계획서 전체를 쓰려면 **8종 모두**, 한 단계만 쓰려면 그 스킬만 적용한다. 사용자가 말하지 않았으면 8종 모두를 권한다.
+- 계획서 전체를 쓰려면 **7종 모두**, 한 단계만 쓰려면 그 스킬만 적용한다. 사용자가 말하지 않았으면 7종 모두를 권한다.
 - 스킬 위치: `plugins/<스킬>/skills/<스킬>/` · 웹 업로드용 zip: `dist/<스킬>.zip` (zip 최상위가 스킬 폴더)
 
 ## 1. 자기 환경을 판별한다 (능력 기준 — 위에서 처음 맞는 것)
@@ -49,7 +48,7 @@
 
 | 환경 | 사용자가 할 일 | 업데이트 |
 |---|---|---|
-| Claude Code **(화면)** | `/plugin marketplace add rjs-zzz/planning-suite` → `/plugin install planning-suite-all@planning-suite` (8종 묶음). 한 단계만이면 `/plugin install <스킬>@planning-suite` | `/plugin marketplace update planning-suite` (미확인) |
+| Claude Code **(화면)** | `/plugin marketplace add rjs-zzz/planning-suite` → `/plugin install planning-suite-all@planning-suite` (7종 묶음). 한 단계만이면 `/plugin install <스킬>@planning-suite` | `/plugin marketplace update planning-suite` (미확인) |
 | Claude 웹·데스크톱 **(화면)** | 사용자 지정 → 플러그인 → 추가 → 마켓플레이스 추가 → `rjs-zzz/planning-suite` → 필요한 플러그인 설치 | 자동 동기화가 늦을 수 있다 — 추가 → 마켓플레이스 관리 → 저장소 메뉴 → '업데이트 확인' |
 | ChatGPT 업무용 워크스페이스 (관리자) **(문서)** | 관리 콘솔(Admin Console)에서 워크스페이스 선택 → Plugins → Add → Import marketplace → `https://github.com/rjs-zzz/planning-suite` | 하루 1회 자동 동기화, 'Sync now'로 즉시 |
 | ChatGPT 개인 (데스크톱 앱) **(미확인)** | Plugins → Add → Add a marketplace → `rjs-zzz/planning-suite` | 앱의 마켓플레이스 갱신 메뉴 |
@@ -73,17 +72,17 @@
 | ChatGPT **(미확인)** | Skills → Create → Upload from your computer에 `dist/<스킬>.zip` |
 | Gemini 웹·Mac 앱 **(문서)** | 사용자 지정(Customize) → 스킬 → SKILL.md 업로드. 참고 파일이 함께 가야 하므로 zip이 거부되면 압축을 풀어 **스킬 폴더째** 올린다 |
 
-- zip 받는 주소: `https://github.com/rjs-zzz/planning-suite/raw/v2.0.0/dist/<스킬>.zip` (열리지 않으면 `v2.0.0` 대신 `main`)
+- zip 받는 주소: `https://github.com/rjs-zzz/planning-suite/raw/v2.1.0/dist/<스킬>.zip` (열리지 않으면 `v2.1.0` 대신 `main`)
 - 업로드한 스킬은 저장소가 바뀌어도 바뀌지 않는다. 새 버전은 [CHANGELOG.md](CHANGELOG.md)에서 확인하고 다시 올린다.
 
 ### 2-D. 세션 적용 (설치 없이 이 대화에서만)
 
 1. 필요한 스킬의 `SKILL.md`를 **고정 버전 주소**로 읽는다:
-   `https://raw.githubusercontent.com/rjs-zzz/planning-suite/v2.0.0/plugins/<스킬>/skills/<스킬>/SKILL.md`
+   `https://raw.githubusercontent.com/rjs-zzz/planning-suite/v2.1.0/plugins/<스킬>/skills/<스킬>/SKILL.md`
 2. 본문이 가리키는 `references/…`·`templates/…`·`agents/…` 파일은 **그 단계에 들어갈 때** 같은 주소 규칙으로 읽는다. 미리 전부 읽지 않는다.
 3. 그 대화 안에서, **사용자가 요청한 계획서 작업 범위 안에서만** 스킬 절차를 따른다. 계획서 전체면 `planning-orchestrator`부터 읽는다.
-4. 사용자에게 1줄 알린다: "설치가 아니라 이 대화에서만, v2.0.0 기준으로 적용합니다."
-   사용자가 최신판을 원하면 주소의 `v2.0.0`을 `main`으로 바꿔 읽고, 그 사실을 알린다.
+4. 사용자에게 1줄 알린다: "설치가 아니라 이 대화에서만, v2.1.0 기준으로 적용합니다."
+   사용자가 최신판을 원하면 주소의 `v2.1.0`을 `main`으로 바꿔 읽고, 그 사실을 알린다.
    고정 주소가 열리지 않으면(404 — 태그가 아직 없음) `main`으로 읽고 "고정 버전을 찾지 못해 최신판으로 적용했다"고 알린다.
 
 ### 2-E. 붙여넣기 (웹을 못 읽는 환경)

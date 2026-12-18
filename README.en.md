@@ -85,13 +85,13 @@ both directly.
 /plugin install goal-setting-loop-p2@planning-suite
 ```
 
-Install only the phases you need. For a full plan document, install the bundle, which pulls in all eight
-(P1–P6, orchestrator, visual-presenter): `/plugin install planning-suite-all@planning-suite`. While the bundle is
-installed, single phases cannot be disabled; uninstall the bundle first — the eight plugins stay installed.
+Install only the phases you need. For a full plan document, install the bundle, which pulls in all seven
+(P1–P6, orchestrator): `/plugin install planning-suite-all@planning-suite`. While the bundle is
+installed, single phases cannot be disabled; uninstall the bundle first — the seven plugins stay installed.
 
 Available plugins: `env-scanning-loop-p1` `goal-setting-loop-p2`
 `strategy-option-loop-p3` `feasibility-review-loop-p4` `roadmap-design-loop-p5`
-`feedback-loop-p6` `planning-orchestrator` `visual-presenter`
+`feedback-loop-p6` `planning-orchestrator`
 
 What changes in Claude Code: outputs are saved to `outputs/YYYYMMDD_<topic>_<type>_v1.md` in the working folder
 and the next phase reads them from there (no copy-paste of `[DATA-PN-OUTPUT]`); the orchestrator restores state

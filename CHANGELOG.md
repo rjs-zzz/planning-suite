@@ -2,6 +2,11 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [2.1.0] — 2026-12-19
+
+### 삭제
+- **visual-presenter 플러그인 삭제** — 플러그인 폴더, `dist/visual-presenter.zip`, 마켓플레이스 항목, 묶음(`planning-suite-all`) 의존 목록, 시험 사례 VP-1~5, 공통 블록·`shared/source_intake.md`의 표현 전담 스킬 문장. 도식은 각 스킬 「표현」 줄대로 html-pptx(없으면 표와 개조식)로 만든다. 묶음은 7종이 된다.
+
 ## [2.0.0] — 2026-12-19
 
 기본 동작이 바뀌어 major로 올린다 (최신 동향 탐색 기본 해제, 하위 작업 구조 추가). problem-solver 2.0.0과 함께 쓴다.

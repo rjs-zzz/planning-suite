@@ -8,7 +8,7 @@
 
 중장기 발전계획·경영계획·사업계획 등 **계획서 수립 업무 전체**를
 6단계로 쪼개 순차 실행하고, 단계 간 정합을 자동 검증하는 Agent Skill
-8종 세트입니다 (기획 7종 + 시각화 1종). 실행 전에 의도를 묻는 사전 인터뷰(한 번에 최대 5개)와
+7종 세트입니다. 실행 전에 의도를 묻는 사전 인터뷰(한 번에 최대 5개)와
 최종 계획서 조립·독립 검증 연결까지 포함합니다.
 
 공공기관·관공서의 **중장기 발전계획, 경영계획, 부서 업무계획** 작성에
@@ -138,18 +138,18 @@
 /plugin install goal-setting-loop-p2@planning-suite
 ```
 
-필요한 Phase만 골라 설치하세요. 계획서 전체를 쓸 때는 **묶음 플러그인** 하나로 8종(P1~P6·관제·표현)을 한 번에 설치합니다.
+필요한 Phase만 골라 설치하세요. 계획서 전체를 쓸 때는 **묶음 플러그인** 하나로 7종(P1~P6·관제)을 한 번에 설치합니다.
 
 ```
 /plugin install planning-suite-all@planning-suite
 ```
 
 묶음이 설치돼 있는 동안에는 개별 Phase를 끌 수 없습니다. 일부만 쓰려면 묶음을 제거하세요 —
-설치된 8종은 그대로 남고, 그 뒤로는 하나씩 끄고 켤 수 있습니다.
+설치된 7종은 그대로 남고, 그 뒤로는 하나씩 끄고 켤 수 있습니다.
 
 설치 가능한 플러그인: `env-scanning-loop-p1` `goal-setting-loop-p2`
 `strategy-option-loop-p3` `feasibility-review-loop-p4` `roadmap-design-loop-p5`
-`feedback-loop-p6` `planning-orchestrator` `visual-presenter` `planning-suite-all`(묶음)
+`feedback-loop-p6` `planning-orchestrator` `planning-suite-all`(묶음)
 
 설치한 뒤 새 버전을 받으려면 `/plugin` → **Marketplaces** 탭에서 `planning-suite`를 고르고
 **Update marketplace**를 누릅니다. 같은 화면에서 **Enable auto-update**를 켜 두면 이후에는 자동으로 갱신됩니다
@@ -184,7 +184,6 @@
 | 로드맵·RACI | [`dist/roadmap-design-loop-p5.zip`](dist/roadmap-design-loop-p5.zip) |
 | 환류·모니터링 | [`dist/feedback-loop-p6.zip`](dist/feedback-loop-p6.zip) |
 | 계획서 전체 (위 6개와 함께) | [`dist/planning-orchestrator.zip`](dist/planning-orchestrator.zip) |
-| 결과 시각화 (표·도식·모션) | [`dist/visual-presenter.zip`](dist/visual-presenter.zip) |
 
 새 버전이 나오면 같은 zip을 다시 내려받아 올리면 됩니다. 변경 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
