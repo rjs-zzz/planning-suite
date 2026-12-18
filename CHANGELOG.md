@@ -2,6 +2,11 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [2.1.1] — 2026-12-19
+
+### 변경
+- 하위 작업 비용 수치를 실측으로 정정: 근거 수집 검토자 약 3만 토큰, Phase 위임처럼 도구를 다 물려받는 하위 작업 약 9만 토큰 (`shared/parallel_verify.md`, 각 스킬 병렬 절, orchestrator 관제 절·`delegation_parallel.md`). 시험 기록은 problem-solver 저장소 `evals/results/2026-12-19_2.0.1.md`.
+
 ## [2.1.0] — 2026-12-19
 
 ### 삭제
