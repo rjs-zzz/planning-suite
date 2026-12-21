@@ -231,6 +231,10 @@ for w in ["Pass 또는 Fail 둘 중 하나만", "G3 Fail 기준"]:
     if w not in gt:
         errs.append(f"gate_check.md: 필수 문구 '{w}' 없음")
 P1 = open(os.path.join(ROOT, "plugins/env-scanning-loop-p1/skills/env-scanning-loop-p1/SKILL.md"), encoding="utf-8").read()
+ER = open(os.path.join(ROOT, "plugins/env-scanning-loop-p1/skills/env-scanning-loop-p1/templates/env_report.md"), encoding="utf-8").read()
+for w in ["Critical Review", "세션 인계 요약"]:
+    if w not in ER:
+        errs.append(f"env_report.md: 필수 절 '{w}' 없음")
 if "분석 검색 상한" not in P1:
     errs.append("env-scanning-loop-p1 SKILL.md: 「분석 검색 상한」 없음")
 

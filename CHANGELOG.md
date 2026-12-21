@@ -2,6 +2,15 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [2.2.2] — 2026-12-22
+
+2.2.1 전후 비교 시험(`evals/results/2026-12-22_2.2.1_수동.md`)에서 나온 문구 결함 보정. problem-solver 2.1.2와 함께 쓴다. SKILL.md가 이미 요구하던 절의 자리를 만든 것이라 patch로 올렸다.
+
+### 변경
+- **P1 보고서 템플릿** (`templates/env_report.md`): Critical Review 절과 세션 인계 요약 자리 추가. SKILL.md Phase D의 의무인데 템플릿에 자리가 없어 PL-9에서 빠졌다.
+- `evals/cases.md` PL-9: quality 기준에 "약식 검색 상한" 추가.
+- `tools/validate.py`: env_report 필수 절 점검 추가.
+
 ## [2.2.1] — 2026-12-19
 
 2.2.0 시험 사례 재실행(수동: 실행 Sonnet · 채점 Opus, `evals/results/2026-12-19_2.2.0_수동.md`)에서 나온 문구 결함 보정. problem-solver 2.1.1과 함께 쓴다. 기존 규칙(약식 1회 확인·게이트 Pass/Fail)의 단위와 값을 못 박은 보정이라 patch로 올렸다.
