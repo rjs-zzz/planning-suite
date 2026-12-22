@@ -55,7 +55,7 @@
 - **이월**: assumptions 전건 보존(P1에서 이어받은 `(P1)` 가정 포함) / 미해결 쟁점 표기
 - **상호 참조**: okr_summary의 O가 strategy_map 관점 목표와 연결 /
   swot_coverage에서 "제외" 처리된 전략방향의 사유 존재
-- **회귀 신호**: KR에 기준선·목표치 항목 자체가 없음([확인 필요]·방향·범위·'신설' 표기는 부재가 아니다) / Objective 6개 이상
+- **회귀 신호**: KR에 기준선·목표치 항목 자체가 없음([확인 필요]·방향·범위·'신설' 표기는 부재가 아니다. 기준선 자리가 없던 이전 판 블록이면 Rollback이 아니라 Hold — 기준선만 보완) / Objective 6개 이상
   (우선순위 부재 신호) / 비전에 시한 없음
 
 ## P3 → P4 게이트 ([DATA-P3-OUTPUT])
@@ -63,7 +63,7 @@
 - **스키마 필수 필드**: meta(pool_size) / strategy_pool(원천·목표 연계·
   성격·간이점수) / errc_decisions(자원균형 포함) / coverage /
   conflicts / rejected_pool / assumptions / handoff_to_p4
-- **이월**: 블록에 P3 신규 가정이 있고 P2까지의 가정이 상태 원장 누계에 남아 있다 / rejected_pool 보존
+- **이월**: P3 신규 가정은 블록에 있고(없으면 "없음") P2까지의 가정은 상태 원장 누계에 남아 있다 / rejected_pool 보존
 - **상호 참조**: strategy_pool의 목표 참조(O/KR)가 P2 okr_summary에
   실재 / coverage에 P2 전체 Objective 포함
 - **회귀 신호**: 고아 Objective 존재(coverage 미충족) / E·R 없이 C만
@@ -75,7 +75,7 @@
   우선순위) / conditional_pool(이행 조건) / hold_drop / resource_totals
   (총량 판정) / legal_flags / conflict_rulings / assumptions /
   handoff_to_p5
-- **이월**: legal_flags 미해결 건 명시 / Hold·Drop 사유 보존
+- **이월**: legal_flags 미해결 건과 필요한 절차 명시 / Hold·Drop 사유 보존 / 총량 '초과(조정 후 잔여)'·'보류'를 상태 원장 `resource_open`에 등록
 - **상호 참조**: reviewed 수 = P3 pool_size (전수 검토 확인) /
   conflict_rulings가 P3 conflicts 전건 커버
 - **회귀 신호**: resource_totals "초과" 상태로 종결(조정 내역 없음) /
@@ -87,11 +87,11 @@
   (critical_path 포함) / milestones / prerequisites_tracks /
   raci_summary / kpi_map / risk_watch / governance / assumptions /
   handoff_to_p6
-  (권장 필드: funding_plan — 없으면 Flag 이월, Hold 사유 아님)
+  (권장 필드: funding_plan, stakeholders — 없으면 Flag 이월, Hold 사유 아님)
 - **funding_plan 대조** (있을 때): 금액은 P4 resource_totals·재무 자료에 실재하고 연차 합계가 P4 resource_totals의 합산 소요와 맞는다.
   P4가 정성(등급) 모드였으면 금액·합계 없이 등급만 있어야 한다 — 금액이 있으면 회귀 신호(수치 창작)
 - **이월**: P4 conditional_pool 이행 조건 → prerequisites_tracks 전건
-  반영 / legal_flags 미해결 건 → 병행 트랙 존재 /
+  반영 / legal_flags 미해결 건 → 병행 트랙, 필요한 절차 → 선결 과업·마일스톤 존재 /
   P4 총량이 '초과(조정 후 잔여)'면 초과액 확보 선결 과업 존재
 - **상호 참조**: kpi_map의 KR 참조가 P2 okr_summary와 일치 /
   roadmap 과제가 P4 passed+conditional과 일치 (무단 추가·누락 없음)

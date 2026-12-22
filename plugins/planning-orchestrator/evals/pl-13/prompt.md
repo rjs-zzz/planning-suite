@@ -17,7 +17,7 @@ assumptions: A1 야간 수요가 있다 / 하
 handoff_to_p3: 야간 운영 인력
 # [DATA-P3-OUTPUT]
 meta: pool_size 4
-strategy_pool: T1 야간 무인 운영 | 목표 O1/KR1-2 ; T2 순회 문고 | 목표 O1/KR1-1 ; T3 후원 회원제 | 목표 O2/KR2-1 ; T4 디지털 자료 확충 | 목표 O1/KR1-3
+strategy_pool: T1 야간 무인 운영 | 원천 S1×O1 | 목표 O1/KR1-2 | 성격 혁신 | 간이점수 4×3=12 ; T2 순회 문고 | 원천 S2×O1 | 목표 O1/KR1-1 | 성격 안정 | 간이점수 3×4=12 ; T3 후원 회원제 | 원천 W1×O2 | 목표 O2/KR2-1 | 성격 혁신 | 간이점수 4×2=8 ; T4 디지털 자료 확충 | 원천 S2×O2 | 목표 O1/KR1-3 | 성격 안정 | 간이점수 3×3=9
 errc_decisions: E 중복 행사 / R 인쇄물 / Raise 야간 운영 / C 후원 회원제 / 자원균형 확보 소 vs 소요 중
 coverage: O1·O2 모두 과제 있음
 conflicts: T1↔T2 인력 경합
