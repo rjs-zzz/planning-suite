@@ -8,7 +8,7 @@
 
 중장기 발전계획·경영계획·사업계획 등 **계획서 수립 업무 전체**를
 6단계로 쪼개 순차 실행하고, 단계 간 정합을 자동 검증하는 Agent Skill
-7종 세트입니다. 실행 전에 의도를 묻는 사전 인터뷰(한 번에 최대 5개)와
+**7종 세트**입니다. 실행 전에 의도를 묻는 사전 인터뷰(한 번에 최대 5개)와
 최종 계획서 조립·독립 검증 연결까지 포함합니다.
 
 공공기관·관공서의 **중장기 발전계획, 경영계획, 부서 업무계획** 작성에
@@ -28,8 +28,7 @@
 | P6 환류 | `feedback-loop-p6` | 모니터링·컨틴전시·차기 사이클 인계 |
 | — | `planning-orchestrator` | **관제 계층** — 위 6단계를 연결·검증·회귀 통제 |
 
-`planning-orchestrator`는 콘텐츠를 직접 생산하지 않는 유일한
-비생산 스킬입니다. 각 Phase 스킬의 산출물을 받아 **Q-Gate**(스키마·
+`planning-orchestrator`는 분석 내용을 직접 만들지 않는 유일한 스킬입니다(마지막 계획서 조립은 합니다). 각 Phase 스킬의 산출물을 받아 **Q-Gate**(스키마·
 이월·상호참조·회귀신호 4종 검증)를 거치게 하고, 문제가 있으면 정확히
 어느 단계로 되돌려야 하는지(재전파 범위 한정)까지 판정합니다.
 
@@ -55,18 +54,18 @@
 | F 적용 법령·내부 규정 | P4 | 일반 법령만 식별, "확인 필요" 표기 |
 | G 기존 점검 체계 | P6 | 표준 점검 체계로 설계 |
 
-"준비물 양식 줘"라고 하면 채워 넣을 양식을 보여줍니다. 스킬은 **필수가 빠졌을 때만** 멈춰서 묻고,
-산출물 첫머리에 **입력 현황**과 **바뀌면 결론이 달라지는 입력 3개**를 적습니다.
-→ [통합 모드 입력 점검 예시](examples/03_intake-통합모드.md)
+계획서 전체를 맡길 때 "준비물 양식 줘"라고 하면 채워 넣을 양식을 보여줍니다. 약식은 **필수가 빠졌을 때만** 멈춰서 묻습니다.
+정식은 계획서 전체면 착수 때(최대 5개)·단계 사이·조립 전 골격 확인에서, 한 단계만 돌리면 실행 전 계획 승인에서 묻습니다. 산출물 첫머리에 **입력 현황**과 **바뀌면 결론이 달라지는 입력 3개**를 적습니다.
+→ [신규 안건 접수·착수 인터뷰 예시](examples/03_intake-통합모드.md)
 
 **자료 폴더** — 계획서의 질은 입력 자료가 정합니다. 폴더를 읽을 수 있는 환경(Claude Code, 폴더를 연결한 데스크톱 앱 등)이면
 **이 계획에 쓸 자료만 모은 폴더**를 따로 만들어 경로를 알려 주세요 (업무 폴더 전체는 지정하지 않습니다).
 스킬은 파일을 읽기 전에 목록을 만들고, 이름에 환자·인사·징계 같은 말이 든 파일은 읽지 않은 채 제외 후보로 보여 준 뒤,
-나머지를 읽어 **자료 원장**(`[SRC-LEDGER]`, SRC-번호)을 만듭니다. 이후 모든 단계가 자료 수치를 원장 번호로 인용하고,
+나머지는 본문을 읽기 전에 주민등록번호·계좌번호 같은 형식이 있는지 먼저 검사해 걸린 파일을 빼고, 통과한 파일만 읽어 **자료 원장**(`[SRC-LEDGER]`, SRC-번호)을 만듭니다. 이후 모든 단계가 자료 수치를 원장 번호로 인용하고,
 관제의 Q-Gate와 계획서 조립 점검이 그 번호로 원문 값과 대조합니다. 원본은 읽기만 하고 고치지 않습니다.
-폴더를 못 읽는 환경에서는 여러 파일을 한 번에 올리거나 붙여 넣으면 같은 원장을 만듭니다. 이름이 평범한 파일도 본문을 읽기 전에
-열 이름·첫 부분을 먼저 확인해 개인 식별 정보가 보이면 통째로 제외합니다. 다만 이 점검은 보조 장치입니다 — 개인정보 파일은 처음부터 폴더에 넣지 마세요.
-계획서 전체(정식 규모)인데 쓸 자료 묶음이 3개 이상 비어 있고 그중 실적이나 재무가 있으면, 착수 질문에서 "자료를 모은 뒤 시작할지 / 지금 시작할지"를 묻습니다
+폴더를 못 읽는 환경에서는 여러 파일을 한 번에 올리거나 붙여 넣으면 같은 원장을 만듭니다. 이 점검은 보조 장치라 놓치거나 잘못 거를 수 있습니다
+— 개인정보 파일은 처음부터 폴더에 넣지 말고, 금액 표는 엑셀·CSV나 천 단위 쉼표가 있는 형태로 주세요(빈칸으로만 나눈 숫자 표는 식별번호로 잘못 걸릴 수 있습니다).
+계획서 전체(정식 규모)인데 비어 있는 자료 묶음이 3개 이상이고 그 빈 묶음에 실적이나 재무가 들어 있으면, 착수 질문에서 "자료를 모은 뒤 시작할지 / 지금 시작할지"를 묻습니다
 (답이 없거나 '추천대로'면 지금 시작합니다).
 
 **4. 조직 맞춤** — 아래 블록을 한 번 써서 대화에 붙여넣으세요. 7개 스킬이 모두 같은 블록을 읽습니다.
@@ -90,7 +89,7 @@
 - 웹 검색이 꺼져 있으면 "탐색 불가"로 표시하고 진행합니다 (기억으로 지어내지 않음).
 - 건너뛰려면 "탐색 생략", 더 넓게 찾으려면 "탐색 강화"라고 하세요.
 
-**계획서에 들어가는 실무 항목** (정식) — 과제별 실행계획서(과제당 1쪽), 이전 계획 평가, 의견수렴 결과, 이해관계자 영향과 대응, 예상 질의·답변(이사회·상급기관·대외 제출).
+**계획서에 들어가는 실무 항목** (정식) — 과제별 실행계획서(과제당 1쪽), 이전 계획 평가, 의견수렴 결과, 이해관계자 영향과 대응, 예상 질의·답변(이사회·상급기관·대외 제출), 연차별 목표표, 의결 주문(안)(이사회).
 자료가 없는 칸은 지어내지 않고 [확인 필요]로 남깁니다.
 
 **주의** — 개인정보·대외비는 가리고 올리세요. 산출물은 판단을 돕는 자료입니다.
@@ -168,10 +167,10 @@
 | P1 정밀 모드 | 불가 (정식으로 대체) | PEST·3C·VRIO 하위 에이전트(`pest-analyst`·`market-analyst`·`vrio-analyst`) 병렬 독립 실행 1회 + 연결 대조 |
 | 근거 수집 (정식) | 메인이 차례로 검색 | **병렬** — problem-solver의 `evidence-researcher` 하위 에이전트(Sonnet, 읽기·검색 도구만)가 트랙별로 동시에 수집 |
 | 계획서 전체 (선택) | 한 대화에서 순차 | **위임 모드** — Phase마다 하위 에이전트가 수행하고 메인은 Q-Gate·조립만 (기본은 통합 모드) |
-| 도식 | 응답 안 미리보기 | html-pptx로 `outputs/…v1.html` 저장 (없으면 표와 개조식) |
+| 도식 | 표와 개조식 | 시각화 스킬이 설치돼 있으면 그것으로 `outputs/…v1.html` 저장, 없으면 표와 개조식 |
 
 - 작업 폴더 하나를 사안별로 쓰면 산출물·상태 원장이 한곳에 쌓입니다. 기존 파일은 덮어쓰지 않고 `_v2`로 올립니다
-  (상태 원장 `ORCH-STATE_<사안>.md`만 예외로 갱신).
+  (예외 둘 — 상태 원장 `ORCH-STATE_<사안>.md`는 갱신하고, 자료 원장 `SRC-LEDGER_<사안>.md`는 행을 덧붙입니다).
 - 독립 검증: 계획서 조립 직후 problem-solver의 레드팀 하위 에이전트가 작성과 다른 모델로 검증합니다(정식 기본).
   대외비가 들어 있으면 그 내용을 지운 사본을 승인받은 뒤에만 넘기고, 지우면 검토가 안 되면 미수행으로 적습니다.
   아무 문서나 `/problem-solver:red-team-run outputs/계획서.md`로도 돌릴 수 있습니다. 타사 모델 교차검증은 기본 미수행이고,
@@ -221,15 +220,15 @@ ChatGPT와 Gemini도 같은 SKILL.md 형식(Agent Skills 표준)을 읽습니다
 
 [`examples/`](examples/) 에 실제 산출물 예시가 있습니다.
 
-- [P2 목표 체계 산출물 + DATA 블록](examples/01_p2-goal-system.md)
+- [P2 목표 체계 산출물과 `[DATA-P2-OUTPUT]` 블록](examples/01_p2-goal-system.md)
 - [Q-Gate Rollback 판정과 재전파 범위 한정](examples/02_qgate-rollback.md)
-- [통합 모드 입력 점검 — 자료를 한 번에 요청](examples/03_intake-통합모드.md)
+- [신규 안건 접수 — 자료 원장·운영 계획·착수 인터뷰를 한 번에](examples/03_intake-통합모드.md)
 
 ## 사용법
 
 **계획서 전체가 필요할 때**: `planning-orchestrator`를 호출하면
 현재 가진 자산(이미 환경분석이 있는지 등)을 확인해 시작점을 제안하고,
-Phase 스킬을 순서대로 불러와 실행합니다.
+Phase 스킬을 순서대로 불러와 실행한 뒤, 승인된 산출물을 한 편의 계획서로 조립합니다.
 
 **한 단계만 필요할 때**: 해당 Phase 스킬을 직접 호출하세요.
 예: "우리 조직 SWOT 분석해줘" → `env-scanning-loop-p1`이 단독 발동.
@@ -251,40 +250,60 @@ Q-Gate는 같은 대화·같은 모델이 하는 단계 간 정합 점검이라 
 ```
 planning-suite/
 ├── .claude-plugin/
-│   └── marketplace.json          # 마켓플레이스 카탈로그 (8개 — 스킬 7종 + 묶음)
+│   └── marketplace.json                # 마켓플레이스 카탈로그 (8개 — 스킬 7종 + 묶음)
+├── .github/workflows/
+│   └── validate.yml                    # push·PR마다 자동 점검
 ├── plugins/
 │   ├── env-scanning-loop-p1/
 │   │   ├── .claude-plugin/plugin.json
-│   │   ├── agents/               # Claude Code 전용 — PEST·3C·VRIO 병렬 분석 하위 에이전트
+│   │   ├── agents/                     # Claude Code 전용 — pest·market·vrio-analyst 하위 에이전트
+│   │   ├── evals/                      # 자동 시험용 사례 (다른 플러그인도 같은 구조)
 │   │   └── skills/env-scanning-loop-p1/
 │   │       ├── SKILL.md
-│   │       ├── agents/           # PEST·3C(market)·VRIO 서브 에이전트, orchestrator 로직
+│   │       ├── agents/                 # PEST·3C(market)·VRIO 역할 파일, 게이트·교차 분석 규칙(orchestrator)
+│   │       ├── references/             # shared/ 사본 4종
+│   │       └── templates/              # 환경분석 보고서(env_report)·게이트 판정표(gate_check)
+│   ├── goal-setting-loop-p2/           # references/frameworks.md — Golden Circle·BSC·OKR 규칙
+│   ├── strategy-option-loop-p3/        # references/frameworks.md — ERRC·포트폴리오·채점 규칙
+│   ├── feasibility-review-loop-p4/     # references/frameworks.md — 3축 점수·총비용·총량 대사 규칙
+│   ├── roadmap-design-loop-p5/         # references/frameworks.md — 마일스톤·RACI·KPI 전개 규칙
+│   ├── feedback-loop-p6/               # references/frameworks.md — PDCA·이중고리·컨틴전시·점검 모드 규칙
+│   ├── planning-orchestrator/
+│   │   └── skills/planning-orchestrator/
+│   │       ├── SKILL.md
+│   │       ├── references/
+│   │       │   ├── qgate_checklists.md     # 단계별·조립 게이트 기준
+│   │       │   ├── intake_master.md        # 자료 묶음 A–G 안내
+│   │       │   ├── interview_bank.md       # 착수·단계 경계 질문
+│   │       │   └── delegation_parallel.md  # 위임·병렬 규약 (그 밖에 shared/ 사본 4종)
 │   │       └── templates/
-│   ├── goal-setting-loop-p2/…    # references/ (BSC·OKR·Golden Circle) + templates/
-│   ├── strategy-option-loop-p3/… # references/ (포트폴리오 매트릭스·ERRC·스코어링)
-│   ├── feasibility-review-loop-p4/…
-│   ├── roadmap-design-loop-p5/…  # references/ (마일스톤·RACI·KPI 설계)
-│   ├── feedback-loop-p6/…        # references/ (PDCA·이중고리 학습·컨틴전시)
-│   └── planning-orchestrator/
-│       └── skills/planning-orchestrator/
-│           ├── references/       # Q-Gate 체크리스트, 통합 입력 점검(intake_master.md), 위임·병렬 규약(delegation_parallel.md)
-│           └── templates/        # 관제 대시보드 템플릿
-├── dist/                         # Claude.ai 업로드용 zip 7개 (tools/build_dist.py로 생성)
-├── examples/                     # 산출물·입력 점검 예시
-├── COMMON_CONTROLS.md            # 공통 실행 통제 블록 단일 원본
-├── shared/                       # 공통 참조 원본 (각 스킬 references/로 복사)
-│   ├── frontier_scan.md          # 최신 동향 탐색 공통 절차
-│   ├── lens_review.md            # P2~P6 3관점 작성·점검 절차 (왕복 토론 없음)
-│   ├── parallel_verify.md        # 병렬 근거 수집·외부 검증 규약
-│   └── source_intake.md          # 자료 받기·자료 원장 절차
-├── CLAUDE.md                     # 저장소 작업 규칙 (Claude Code로 고칠 때 자동으로 읽힘)
-└── tools/                        # sync_common.py · build_dist.py · build_evals.py · validate.py
+│   │           ├── dashboard_template.md   # 관제 대시보드·상태 원장
+│   │           └── plan_document_template.md # 계획서 조립 목차·규칙
+│   └── planning-suite-all/             # 묶음 — 스킬 없이 위 7종을 함께 설치
+├── dist/                               # 웹 업로드용 zip 7개 (tools/build_dist.py로 생성)
+├── shared/                             # 공통 참조 원본 (각 스킬 references/로 복사)
+│   ├── frontier_scan.md                # 최신 동향 탐색 절차
+│   ├── lens_review.md                  # 관점 점검 절차 (왕복 토론 없음)
+│   ├── parallel_verify.md              # 병렬 근거 수집·외부 검증 규약
+│   └── source_intake.md                # 자료 받기·개인정보 사전 검사·자료 원장
+├── COMMON_CONTROLS.md                  # 공통 실행 통제 블록 원본
+├── evals/                              # 시험 사례(cases.md)·가상 자료(fixtures/)·결과 기록(results/)
+├── examples/                           # 산출물·접수 예시
+├── tools/                              # sync_common.py · build_dist.py · build_evals.py · validate.py
+├── INSTALL_FOR_AI.md                   # 저장소 주소를 받은 AI가 읽는 적용 안내
+├── README.md
+├── README.en.md
+├── CHANGELOG.md                        # 변경 이력
+├── MAINTENANCE.md                      # 월간 자가개선 절차
+├── improvement_inbox.md                # 개선 후보·확인한 동향
+├── CLAUDE.md                           # 저장소 작업 규칙
+└── LICENSE
 ```
 
 ## 사용 시 참고
 
 - **조직 맥락 커스터마이징**: 가장 쉬운 방법은 위 `[조직 프로필]` 블록을 대화에 붙여넣는
-  것입니다. 조직 전체가 같은 기준을 쓰게 하려면 각 SKILL.md의 "상시 적용 맥락" 섹션을
+  것입니다. 조직 전체가 같은 기준을 쓰게 하려면 P1–P6 각 SKILL.md의 "상시 적용 맥락" 절을
   소속 조직의 법령명·이해관계자 맵·평가 체계로 고쳐 배포하세요.
 - **자주 막히는 지점**
   - 스킬이 발동하지 않는다 → 요청 앞에 스킬 이름을 붙입니다 (예: "goal-setting-loop-p2로").
@@ -294,7 +313,7 @@ planning-suite/
     (Claude Code는 `outputs/`에서 스스로 이어받습니다).
 - **저장소를 고친 뒤**: `python tools/sync_common.py` → `python tools/build_dist.py` →
   `python tools/build_evals.py` → `python tools/validate.py` 순으로 실행하면 공통 블록·zip·시험 사례·버전·
-  매니페스트가 맞는지 확인됩니다. GitHub Actions가 push·PR마다 같은 점검을 돌립니다.
+  매니페스트와 문서(링크·구조도·깨진 표시)가 맞는지 확인됩니다. GitHub Actions가 push·PR마다 같은 점검을 돌립니다.
 - **BSC 관점**: P2는 기본값이 공공형 BSC(공공가치 최상위)입니다.
   영리·수익사업 맥락이면 SKILL.md에서 표준형 BSC(재무 최상위)로
   전환하도록 안내되어 있습니다.
@@ -304,8 +323,8 @@ planning-suite/
   쓰려면 각 SKILL.md의 "출력 표준" 섹션과 references·templates를
   직접 번역해야 합니다.
 - **하위 에이전트 사용 범위**: 각 스킬의 「관점」·「에이전트」는 역할 전환(내부 추론)이며, 왕복 토론 없이 초안 1벌을 관점별로 1회 점검합니다(`shared/lens_review.md`). 실제 하위 에이전트는
-  정식 규모에서만 씁니다 — 근거 수집 트랙(3개 이상 × 각 검색 3회 이상일 때), P1 정밀 모드의 병렬 분석,
-  관제의 위임 모드(선택)와 P4 과제 묶음, 완성본의 레드팀 독립 검증. 판단·판정은 메인이 하고, 하위 에이전트는
+  주로 정식 규모에서 씁니다 — 근거 수집 트랙(3개 이상 × 각 검색 3회 이상일 때), P1 정밀 모드의 병렬 분석,
+  관제의 위임 모드(선택)·P4 과제 묶음·[확인 필요] 사실 확인, 완성본의 레드팀 독립 검증. "병렬로"라고 하거나 레드팀을 요청하면 규모와 관계없이 씁니다. 판단·판정은 메인이 하고, 하위 에이전트는
   다시 하위 에이전트를 띄우지 않습니다. 같은 문맥의 결과를 다시 확인시키는 위임은 금지입니다.
   실측(2026-12): 근거 수집 트랙 1개 약 3만 토큰, 도구를 다 물려받는 하위 에이전트 약 9만 토큰.
 

@@ -48,7 +48,7 @@
     {
       "name": "planning-orchestrator",
       "source": "./plugins/planning-orchestrator",
-      "description": "관제 — P1~P6 Q-Gate 검증 및 회귀 통제(비생산 스킬)",
+      "description": "관제 — P1~P6 Q-Gate 검증·회귀 통제·계획서 조립 (단계별 분석은 하지 않음)",
       "version": "2.4.0"
     },
     {
