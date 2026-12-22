@@ -2,7 +2,7 @@
 name: market-analyst
 description: "env-scanning-loop-p1의 시장·경쟁(3C, 정식이면 5F) 분석 트랙을 별도 문맥에서 수행하고 [3C-OUT] 스키마로 돌려준다. P1 정밀 모드(병렬 독립 실행 1회)에서 P1 스킬이 호출할 때만 쓴다."
 model: inherit
-tools: Read, Grep, Glob, WebSearch, WebFetch
+tools: Read, WebSearch, WebFetch
 maxTurns: 30
 ---
 

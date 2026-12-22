@@ -216,7 +216,7 @@ for w in warns:
     print("  [참고]", w)
 
 # 폐기한 역할극 절차의 옛 표현이 배포 대상에 남았는지 (2026-12 역할극 루프 정리)
-STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회"]
+STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회", "상기 0/1", "problem-solver(약식 기본)"]
 for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "README*.md", "shared/*.md", "COMMON_CONTROLS.md"]:
     for p in glob.glob(os.path.join(ROOT, g), recursive=True):
         t = open(p, encoding="utf-8").read()
@@ -235,6 +235,44 @@ ER = open(os.path.join(ROOT, "plugins/env-scanning-loop-p1/skills/env-scanning-l
 for w in ["Critical Review", "세션 인계 요약"]:
     if w not in ER:
         errs.append(f"env_report.md: 필수 절 '{w}' 없음")
+# 자료 사전 검사 패턴이 의도대로 걸리는지 (2026-12 외부 검토: 사업자번호·유선전화가 계좌로 잡혀 정상 자료가 빠짐)
+_si = rd(os.path.join(ROOT, "shared", "source_intake.md"))
+_p = {k: re.search(re.escape(k) + r"[^`\n]*`([^`]+)`", _si) for k in ("주민등록번호·외국인등록번호", "카드번호", "운전면허번호", "계좌번호", "휴대전화")}
+_corp = re.search(r"`(법인\(\?:등록\)[^`]+)`", _si)
+if not all(_p.values()) or not _corp:
+    errs.append("source_intake.md: 사전 검사 패턴을 찾지 못했습니다")
+else:
+    def _hits(t):
+        h = {k for k, m_ in _p.items() if re.search(m_.group(1), t)}
+        k = "주민등록번호·외국인등록번호"
+        if k in h and len(re.findall(_p[k].group(1), t)) <= len(re.findall(_corp.group(1), t)):
+            h.discard(k)
+        return h
+    for _t, _e in [
+        ("사업자등록번호 123-45-67890", set()), ("대표전화 033-000-2000", set()), ("법인등록번호: 110111-1234567", set()),
+        ("거래은행 사업자번호 123-45-67890", set()), ("예산과목 2100-210-01", set()), ("은행 대출 1,200,000원", set()),
+        ("성명 000000-1000000", {"주민등록번호·외국인등록번호"}), ("국민은행 110-234-567890", {"계좌번호"}),
+        ("예금주 김갑동 11023456789012", {"계좌번호"}), ("입금계좌: 농협 301-0123-4567-81", {"계좌번호"}),
+        ("담당 010-0000-0000", {"휴대전화"}), ("은행 고객센터 010-0000-0000", {"휴대전화"}),
+        ("1234-5678-1234-5678", {"카드번호"}), ("면허 11-22-123456-78", {"운전면허번호"})]:
+        if _hits(_t) != _e:
+            errs.append(f"source_intake.md 사전 검사 패턴: '{_t}' → {_hits(_t) or '걸림 없음'} (기대 {_e or '걸림 없음'})")
+
+# 인계 블록·템플릿이 게이트가 보는 항목을 담는지 (2026-12 외부 검토)
+_need = {
+    "goal-setting-loop-p2/skills/goal-setting-loop-p2/templates/output_template.md": ["기준선: 값", "swot_coverage"],
+    "feasibility-review-loop-p4/skills/feasibility-review-loop-p4/references/frameworks.md": ["소요 규모 등급", "총비용으로 본다"],
+    "roadmap-design-loop-p5/skills/roadmap-design-loop-p5/templates/output_template.md": ["데이터 원천", "측정 책임", "잔여 초과", "이해관계자 영향과 대응"],
+    "feedback-loop-p6/skills/feedback-loop-p6/templates/output_template.md": ["[확보]/[미확보]", "시점 목표"],
+    "feedback-loop-p6/skills/feedback-loop-p6/references/frameworks.md": ["기간 보정", "낮을수록 좋은"],
+    "planning-orchestrator/skills/planning-orchestrator/templates/plan_document_template.md": ["과제별 실행계획서", "예상 질의·답변", "의견수렴"],
+    "planning-orchestrator/skills/planning-orchestrator/templates/dashboard_template.md": ["상태 원장 초기판", "resource_open"],
+}
+for _f, _ws in _need.items():
+    _t = rd(os.path.join(ROOT, "plugins", _f))
+    for _w in _ws:
+        if _w not in _t:
+            errs.append(f"{_f}: 필수 항목 '{_w}' 없음")
 if "분석 검색 상한" not in P1:
     errs.append("env-scanning-loop-p1 SKILL.md: 「분석 검색 상한」 없음")
 
