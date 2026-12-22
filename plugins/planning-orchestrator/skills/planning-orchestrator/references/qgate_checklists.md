@@ -89,6 +89,7 @@
   handoff_to_p6
   (권장 필드: funding_plan, stakeholders — 없으면 Flag 이월, Hold 사유 아님)
 - **funding_plan 대조** (있을 때): 금액은 P4 resource_totals·재무 자료에 실재하고 연차 합계가 P4 resource_totals의 합산 소요와 맞는다.
+  연간 단가가 서로 다르면 과제별로 `단가 × 적용 연수`를 양쪽 다 계산해 **총액이 다른지**, 총액은 같고 **적용 연수만 다른지** 가려 적는다.
   P4가 정성(등급) 모드였으면 금액·합계 없이 등급만 있어야 한다 — 금액이 있으면 회귀 신호(수치 창작)
 - **이월**: P4 conditional_pool 이행 조건 → prerequisites_tracks 전건
   반영 / legal_flags 미해결 건 → 병행 트랙, 필요한 절차 → 선결 과업·마일스톤 존재 /

@@ -48,6 +48,8 @@ what's actually affected).
 
 **Frontier scan** — for formal-scale runs, or when you ask for it, each skill runs one bounded web search before the analysis for recent theory, research, cases and policy changes relevant to the matter (short runs skip it and note one line; the orchestrator's per-phase cap wins), using generalized queries only (no internal names or amounts). Only sources actually opened are cited, each judged adopt / reference / reject in an appendix. Say "탐색 생략" to skip or "탐색 강화" to widen it.
 
+**Practical items in a formal plan** — a one-page action plan per initiative, a review of the previous plan, consultation results, stakeholder impact and response, and anticipated Q&A (board, supervising body or external submissions). Cells without source data stay `[확인 필요]` (to be confirmed); nothing is invented.
+
 Mask personal and confidential data before uploading. One model performs both the work and the checks, so run important plans through `red-team` (problem-solver plugin) for an independent review and have a person re-check them.
 
 ## Why this set
@@ -91,14 +93,14 @@ installed, single phases cannot be disabled; uninstall the bundle first — the 
 
 Available plugins: `env-scanning-loop-p1` `goal-setting-loop-p2`
 `strategy-option-loop-p3` `feasibility-review-loop-p4` `roadmap-design-loop-p5`
-`feedback-loop-p6` `planning-orchestrator`
+`feedback-loop-p6` `planning-orchestrator` `planning-suite-all` (bundle)
 
 What changes in Claude Code: outputs are saved to `outputs/YYYYMMDD_<topic>_<type>_v1.md` in the working folder
 and the next phase reads them from there (no copy-paste of `[DATA-PN-OUTPUT]`); the orchestrator restores state
 from `outputs/ORCH-STATE_<topic>.md`; P1's precision mode runs the PEST·3C·VRIO tracks as parallel sub-agents.
 Formal-scale runs gather evidence in parallel through problem-solver's `evidence-researcher` sub-agent (Sonnet, read/search only);
 the orchestrator can optionally delegate each phase to a sub-agent (delegation mode) and runs an independent red-team check
-on the assembled plan with a different model.
+on the assembled plan with a different model. If confidential material is included, only a redacted copy is sent, and only after you approve it.
 
 ### Claude.ai (web/desktop/mobile) — upload only what you need
 
@@ -168,7 +170,7 @@ the five-axis critical review attacks the document as written and returns an
 ```
 planning-suite/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace catalog (7 plugins)
+│   └── marketplace.json          # Marketplace catalog (8 plugins)
 ├── plugins/
 │   ├── env-scanning-loop-p1/
 │   │   ├── .claude-plugin/plugin.json

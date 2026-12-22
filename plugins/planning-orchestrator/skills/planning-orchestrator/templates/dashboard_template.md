@@ -122,4 +122,4 @@ Q2. …
 → "답해 주시면 이 계획으로 진행합니다. '추천대로'라고 하시면 추천값으로 진행합니다."
 
 ### 상태 원장 초기판
-[ORCH-STATE]를 첫 턴부터 낸다 — phases는 진입 Phase만 Active, 나머지 Locked, intent는 "응답 대기". 파일을 쓸 수 있으면 `outputs/ORCH-STATE_<사안>.md`로 저장하고 경로만 적는다.
+[ORCH-STATE]를 첫 턴부터 낸다 — phases는 진입 Phase만 Active, 나머지 Locked, intent는 "응답 대기". 파일을 쓸 수 있으면 `outputs/ORCH-STATE_<사안>.md`로 저장하고, 첫 턴에는 응답에도 낸다.
