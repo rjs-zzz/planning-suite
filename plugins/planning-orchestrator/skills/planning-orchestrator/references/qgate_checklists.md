@@ -55,7 +55,7 @@
 - **이월**: assumptions 전건 보존(P1에서 이어받은 `(P1)` 가정 포함) / 미해결 쟁점 표기
 - **상호 참조**: okr_summary의 O가 strategy_map 관점 목표와 연결 /
   swot_coverage에서 "제외" 처리된 전략방향의 사유 존재
-- **회귀 신호**: KR에 기준선·목표치 부재 / Objective 6개 이상
+- **회귀 신호**: KR에 기준선·목표치 항목 자체가 없음([확인 필요]·방향·범위·'신설' 표기는 부재가 아니다) / Objective 6개 이상
   (우선순위 부재 신호) / 비전에 시한 없음
 
 ## P3 → P4 게이트 ([DATA-P3-OUTPUT])
@@ -88,10 +88,11 @@
   raci_summary / kpi_map / risk_watch / governance / assumptions /
   handoff_to_p6
   (권장 필드: funding_plan — 없으면 Flag 이월, Hold 사유 아님)
-- **funding_plan 대조** (있을 때): 금액은 P4 resource_totals·재무 자료에 실재하고 연차 합계가 P4 총량과 맞는다.
+- **funding_plan 대조** (있을 때): 금액은 P4 resource_totals·재무 자료에 실재하고 연차 합계가 P4 resource_totals의 합산 소요와 맞는다.
   P4가 정성(등급) 모드였으면 금액·합계 없이 등급만 있어야 한다 — 금액이 있으면 회귀 신호(수치 창작)
 - **이월**: P4 conditional_pool 이행 조건 → prerequisites_tracks 전건
-  반영 / legal_flags 미해결 건 → 병행 트랙 존재
+  반영 / legal_flags 미해결 건 → 병행 트랙 존재 /
+  P4 총량이 '초과(조정 후 잔여)'면 초과액 확보 선결 과업 존재
 - **상호 참조**: kpi_map의 KR 참조가 P2 okr_summary와 일치 /
   roadmap 과제가 P4 passed+conditional과 일치 (무단 추가·누락 없음)
 - **회귀 신호**: [신규] 라벨 KPI 과다(과반 이상 — P2 목표 체계 결함
@@ -102,7 +103,7 @@
 - **스키마 필수 필드**: meta(mode) / monitoring_system / routing_table /
   assumption_checks / contingency / assumptions / handoff_to_next_cycle
   (점검 모드 시 lessons 추가)
-- **이월**: assumption_checks가 P1~P5 가정 누계 전수 커버(P1 가정은 P2 블록에 `(P1)`로 들어 있음) —
+- **이월**: assumption_checks가 P1~P5 가정 누계 전수 커버(P1 가정은 P2 블록 — P2를 생략했으면 P3 블록 — 에 `(P1)`로 들어 있음) —
   오케스트레이터가 보유한 가정 누계와 건수 대조
 - **상호 참조**: monitoring_system이 P5 governance 승계 표기 /
   contingency 트리거의 원천(P1 위협·P4 리스크·P5 워치) 표기
@@ -132,6 +133,7 @@
   자료 원장 번호·값 불일치. 보완 요구 목록을 발급하고, 재접수 시 결손 항목만 다시 본다
 - **Rollback**: 다시 만들어야 고쳐지는 결함 — 필수 필드 결손 3건 이상, 단계 사이 참조 불일치(목표·과제·KR·건수),
   회귀 신호, 원장 값 불일치로 판정(기준선·타당성 등급·총량)이 바뀌는 경우
+- 필드가 통째로 비어 있는 것은 결손 건수로만 판정한다(회귀 신호로 겹쳐 세지 않는다). 회귀 신호는 필드에 적힌 내용이 어긋날 때다
 - 결함이 여럿이면 가장 무거운 판정을 따른다 (Rollback > Hold > Pass). 다시 보는 범위는 아래 「재전파 범위」로 좁힌다
 - 판정 근거는 체크 항목 단위로 표기 (통과 ○ / 결손 △ / 모순 ✕)
 
@@ -150,5 +152,5 @@
 - 각 게이트 통과 시 assumptions를 상태 원장에 누적 기록
   (원천 Phase 표기): P6 게이트에서 전수 대조의 기준
 - `(P1)` 가정은 P1→P2 게이트에서 이미 등록했으므로 P2 게이트에서 다시 더하지 않는다 (요지가 바뀌었으면 갱신,
-  P2 블록에만 있으면 새로 등록)
+  P2 블록에만 있으면 새로 등록). P2를 생략했으면 P3 블록의 `(P1)` 항목을 같은 방식으로 다룬다
 - [확정]/[기각] 갱신 접수 시 누계에 반영 — 기각 건은 재전파 규칙 적용
